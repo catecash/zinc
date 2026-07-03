@@ -404,6 +404,18 @@ ZINC-1 is deliberately broader than NFTs. Further profiles (each a new `t:` tag)
   inscription, wrapped token and future native asset are mutually derivable.
   The custody trust is stated plainly and made auditable by construction:
   publishing the custody inbox's viewing key is a proof of reserve.
+- **Inbound EVM Bridge (ZINC-5, draft).** The mirror of ZINC-4: an *existing*
+  EVM NFT locks in an on-chain vault (custody publicly enumerable) and gains
+  a **shadow inscription** — an ordinary ZINC-2 inscription whose pinned
+  metadata is deterministic and names the origin by CAIP-19 descriptor
+  (`eip155:<chainId>/erc721:<contract>/<tokenId>`), so the shadow is minted
+  once per asset, ever, and thereafter shuttles between custody and holders.
+  While vaulted, the shadow moves on shielded rails with no public record;
+  redemption reuses the ZINC-4 `t:nfpt_bridge_out` wire (the bridge resolves
+  by origin: native inscriptions mint a wrapped token, shadows release the
+  vaulted original — never both). Deposit and release are public by nature;
+  the chain of custody between them is not. ZINC-5 defines **no new memo
+  types**.
 - **Sealed-bid auctions (ZINC-2 extension, draft).** `t:nfpt_bid`: bids are
   shielded memos to the listing inbox; losing bids are never revealed to
   anyone but the auctioneer.
